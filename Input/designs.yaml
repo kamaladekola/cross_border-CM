@@ -34,7 +34,7 @@ CM-NoCBP:
   Network.coupling: "noCBP"
 
 # Coordinated requirements, no explicit capacity trade (45,606 MW).
-# Same coupling as CM-NoCBP; only the three targets change.
+# Same coupling as CM-NoCBP; only the three capacity demand targets change.
 CM-ref:
   General.sigmaCM: 1
   Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
@@ -55,7 +55,6 @@ CM-Implicit:
   Network.coupling: "implicit"
 
 # Explicit capacity trade with fixed bilateral limits (45,606 MW).
-# Under Network, use the orientations below and [forward, signed reverse].
 CM-NTC:
   General.sigmaCM: 1
   Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
@@ -73,7 +72,7 @@ CM-NTC:
     B:
       A: [2181.6, -2061.1]
 
-# Flow-based capacity trade (45,606 MW). Bilateral ATCs are not used.
+# Flow-based capacity trade (45,606 MW).
 CM-FBMC:
   General.sigmaCM: 1
   Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}

@@ -1,0 +1,84 @@
+# Coupling Europe's Capacity Markets - manual scenario guide
+# MAIN.jl reads Input/config.yaml, not this file. Choose ONE design below.
+# Update the matching fields in config.yaml;
+# Save each run's results separately before starting the next design.
+
+# Energy only: reference demand curve, without the EUR 4,000/MWh cap.
+EOM-ref:
+  General.sigmaCM: 0
+  Consumers.<zone>: {WTP: 20000, ela: 0.20, sigmaCM: 0}
+  Generators.<zone>.<tech>.sigmaCM: 0
+  CM.A.capacity_target: 0
+  CM.B.capacity_target: 0
+  CM.C.capacity_target: 0
+  Network.coupling: "none"
+
+# Energy only: capped demand curve, no capacity procurement.
+EOM-cap:
+  General.sigmaCM: 0
+  Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 0}
+  Generators.<zone>.<tech>.sigmaCM: 0
+  CM.A.capacity_target: 0
+  CM.B.capacity_target: 0
+  CM.C.capacity_target: 0
+  Network.coupling: "none"
+
+# National peak requirements, no cross-border capacity trade (48,149 MW).
+CM-NoCBP:
+  General.sigmaCM: 1
+  Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
+  Generators.<zone>.<tech>.sigmaCM: 1
+  CM.A.capacity_target: 16870
+  CM.B.capacity_target: 14829
+  CM.C.capacity_target: 16450
+  Network.coupling: "noCBP"
+
+# Coordinated requirements, no explicit capacity trade (45,606 MW).
+# Same coupling as CM-NoCBP; only the three targets change.
+CM-ref:
+  General.sigmaCM: 1
+  Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
+  Generators.<zone>.<tech>.sigmaCM: 1
+  CM.A.capacity_target: 16156
+  CM.B.capacity_target: 13957
+  CM.C.capacity_target: 15493
+  Network.coupling: "noCBP"
+
+# Uncoordinated import deductions already included in targets (42,100 MW).
+CM-Implicit:
+  General.sigmaCM: 1
+  Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
+  Generators.<zone>.<tech>.sigmaCM: 1
+  CM.A.capacity_target: 14778
+  CM.B.capacity_target: 13084
+  CM.C.capacity_target: 14238
+  Network.coupling: "implicit"
+
+# Explicit capacity trade with fixed bilateral limits (45,606 MW).
+# Under Network, use the orientations below and [forward, signed reverse].
+CM-NTC:
+  General.sigmaCM: 1
+  Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
+  Generators.<zone>.<tech>.sigmaCM: 1
+  CM.A.capacity_target: 16156
+  CM.B.capacity_target: 13957
+  CM.C.capacity_target: 15493
+  Network.coupling: "ATC"
+  Network.TCONNECT: [[A, C], [C, B], [B, A]]
+  Network.ATC:
+    A:
+      C: [2089.9, -1969.4]
+    C:
+      B: [282.1, -161.6]
+    B:
+      A: [2181.6, -2061.1]
+
+# Flow-based capacity trade (45,606 MW). Bilateral ATCs are not used.
+CM-FBMC:
+  General.sigmaCM: 1
+  Consumers.<zone>: {WTP: 4000, ela: 0.04, sigmaCM: 1}
+  Generators.<zone>.<tech>.sigmaCM: 1
+  CM.A.capacity_target: 16156
+  CM.B.capacity_target: 13957
+  CM.C.capacity_target: 15493
+  Network.coupling: "FB"

@@ -224,21 +224,21 @@ Generators:
 CM:
   A:
     # explicit/implicit/capacity target for zone A
-    capacity_target: 16156 # "FB-D"/ "ATC"  - 16156 / "noCBP" - 16870 / "implicit" - 14778
+    capacity_target: 16156
     price_target: 60000    # €/MW (price target for zone A - CONE)
     capacity_margin: 0.001     # 0.1% capacity margin
     min_price: -10000000
     max_price: 10000000
     D: "A" #
   B:
-    capacity_target: 13084 # "FB-D"/ "ATC" - 13957 / "noCBP" - 14829 / "implicit" - 13084
+    capacity_target: 13957
     price_target: 70000
     capacity_margin: 0.001
     min_price: -10000000
     max_price: 10000000
     D: "B"
   C:
-    capacity_target: 14238 # "FB-D"/ "ATC" - 15493 / "noCBP" - 16450 / "implicit" - 14238
+    capacity_target: 15493
     price_target: 80000
     capacity_margin: 0.001
     min_price: -10000000
@@ -257,12 +257,6 @@ Network:
     - [B, A]
 
   ATC:
-    # A:
-    #   C: [574.3, -454]  # [forward limit, backward limit]
-    # C:
-    #   B: [694, -694]
-    # B: 
-    #   A: [740.3, -620]
 
     A:
       C: [2089.9, -1969.4]  # [forward limit, backward limit]
@@ -280,7 +274,7 @@ Network:
   lines: "lines"  # lines dataframe
   ptdf: "ATC"  # PTDF dataframe
   nodal_ptdf: "nodal_ptdf"  # nodal PTDF dataframe
-  coupling: "implicit"  # "FB" / "ATC" / "noCBP" / "implicit" / "none"
+  coupling: "FB"  # "FB" / "ATC" / "noCBP" / "implicit" / "none"
   # IC_reserve: 500000 # €/MW-year higher than the highest fixed cost
   # MC_reserve: 50000 # €/MWh higher than voll
 
